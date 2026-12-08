@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block isi %}
+<h2>PageRank Crawler</h2>
+<form method="post" class="card" id="frm">
+  <div class="grid" style="grid-template-columns:200px 1fr">
+    <div><label>Jenis masukan</label>
+      <select name="mode">
+        <option value="judul" {{ 'selected' if f.get('mode','judul')=='judul' }}>Judul paper</option>
+        <option value="url" {{ 'selected' if f.get('mode')=='url' }}>URL website</option>
+      </select></div>
+    <div><label>Judul paper atau URL (https://...)</label>
+      <input type="text" name="masukan" value="{{ f.get('masukan','') }}" required></div>
+  </div>
+  <div class="grid">
+    <div><label>Kedalaman (maks 3)</label><input type="number" name="depth" min="1" max="3" value="{{ f.get('depth',2) }}"></div>
+    <div><label>Maks halaman (maks 100)</label><input type="number" name="max_pages" min="5" max="100" value="{{ f.get('max_pages',30) }}"></div>
+    <div><label>Halaman per website</label><input type="number" name="per_domain" min="1" max="10" value="{{ f.get('per_domain',5) }}"></div>
+    <div><label>Damping</label><input type="number" name="damping" step="0.01" min="0.5" max="0.99" value="{{ f.get('damping',0.85) }}"></div>
+  </div>
+  <label style="display:inline"><input type="checkbox" name="weighted" {{ 'checked' if (request.method=='GET' or f.get('weighted')) }}> PageRank berbobot</label>
+  &nbsp;&nbsp;
+  <label style="display:inline"><input type="checkbox" name="robots" {{ 'checked' if (request.method=='GET' or f.get('robots')) }}> Patuhi robots.txt</label>
+  <div style="margin-top:14px"><button id="btn">Jalankan</button>
+    <span id="load" style="display:none;margin-left:12px;color:#64748b">Sedang crawling, bisa sampai 1-2 menit...</span></div>
+</form>
+
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+
+{% if hasil %}
+<div class="card">
+  <div class="stats">
+    <div class="stat"><b>{{ hasil.n_halaman }}</b><span>halaman di-crawl</span></div>
+    <div class="stat"><b>{{ hasil.n_website }}</b><span>website</span></div>
+    <div class="stat"><b>{{ hasil.n_sisi }}</b><span>tautan antar-website</span></div>
+    <div class="stat"><b>{{ hasil.iterasi }}</b><span>iterasi PageRank</span></div>
+    <div class="stat"><b>{{ hasil.durasi }}s</b><span>durasi</span></div>
+  </div>
+  <small>Seed ({{ hasil.sumber }}): {{ hasil.seeds|join(', ') }} &middot; berhenti: {{ hasil.berhenti }}</small>
+</div>
+<div class="card"><h3>Peringkat PageRank</h3><div class="scroll">{{ hasil.tabel|safe }}</div></div>
+{% if hasil.terkait %}
+<div class="card"><h3>Website terkait seed</h3><div class="scroll">{{ hasil.terkait|safe }}</div></div>
+{% endif %}
+<div class="card"><h3>Graf website</h3><iframe style="height:580px" srcdoc="{{ hasil.graf }}"></iframe></div>
+{% endif %}
+
+<script>
+document.getElementById("frm").addEventListener("submit", () => {
+  document.getElementById("btn").disabled = true;
+  document.getElementById("load").style.display = "inline";
+});
+</script>
+{% endblock %}

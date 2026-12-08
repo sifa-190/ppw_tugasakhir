@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyek Lab PPW</title>
+<style>
+  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#f8fafc;color:#0f172a}
+  nav{display:flex;gap:8px;align-items:center;padding:12px 24px;background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:5}
+  nav b{margin-right:18px;font-size:18px}
+  nav a{padding:8px 16px;border-radius:10px;text-decoration:none;color:#334155;font-weight:600}
+  nav a.on{background:#3b82f6;color:#fff}
+  main{padding:24px;max-width:1200px;margin:auto}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:18px}
+  label{font-size:13px;color:#475569;display:block;margin-bottom:4px}
+  input[type=text],input[type=number],select{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;box-sizing:border-box}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+  button{padding:10px 22px;border:0;border-radius:10px;background:#3b82f6;color:#fff;font-weight:600;cursor:pointer;font-size:14px}
+  button:disabled{background:#94a3b8}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:#eff6ff;border-radius:12px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:20px}.stat span{font-size:12px;color:#64748b}
+  .err{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:12px;border-radius:10px;margin-bottom:14px}
+  .tbl{border-collapse:collapse;width:100%;font-size:13px}
+  .tbl th,.tbl td{padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:left}
+  .tbl th{background:#f1f5f9}
+  .scroll{overflow-x:auto}
+  iframe{width:100%;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
+</style>
+</head>
+<body>
+<nav>
+  <b>Proyek Lab PPW</b>
+  <a href="/kositasi" class="{{ 'on' if aktif=='kositasi' }}">Analisis Ko-sitasi</a>
+  <a href="/pagerank" class="{{ 'on' if aktif=='pagerank' }}">PageRank Crawler</a>
+</nav>
+<main>{% block isi %}{% endblock %}</main>
+</body>
+</html>
