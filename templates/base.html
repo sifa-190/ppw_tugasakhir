@@ -30,9 +30,10 @@
 </head>
 <body>
 <nav>
-  <b>Proyek Lab PPW</b>
-  <a href="/kositasi" class="{{ 'on' if aktif=='kositasi' }}">Analisis Ko-sitasi</a>
+  <b>Proyek PPW</b>
   <a href="/pagerank" class="{{ 'on' if aktif=='pagerank' }}">PageRank Crawler</a>
+  <a href="/kositasi" class="{{ 'on' if aktif=='kositasi' }}">Analisis Ko-sitasi</a>
+  <a href="/kalimat" class="{{ 'on' if aktif=='kalimat' }}">Ranking Kalimat</a>
 </nav>
 <main>{% block isi %}{% endblock %}</main>
 </body>
