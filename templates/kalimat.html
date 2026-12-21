@@ -1,100 +1,211 @@
 {% extends "base.html" %}
 {% block isi %}
 <style>
-  .hero{background:linear-gradient(120deg,#6366f1,#8b5cf6 50%,#ec4899);border-radius:20px;padding:26px 32px;color:#fff;margin-bottom:18px;box-shadow:0 16px 36px rgba(99,102,241,.25)}
-  .hero h2{margin:0 0 6px;font-size:28px}.hero p{margin:0;opacity:.92;font-size:14px}
-  .k4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
-  .kt{background:#fff;border:1px solid #eef0f6;border-radius:16px;padding:16px 18px;box-shadow:0 6px 20px rgba(15,23,42,.05);border-top:4px solid var(--c)}
-  .kt span{font-size:11.5px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
-  .kt b{display:block;font-size:28px;margin-top:4px}
-  .tabs{display:flex;gap:6px;background:#eef0ff;padding:6px;border-radius:14px;margin-bottom:16px;flex-wrap:wrap}
-  .tabs button{background:transparent;color:#475569;border:0;padding:9px 18px;border-radius:10px;font-weight:600;cursor:pointer}
-  .tabs button.on{background:#fff;color:#4f46e5;box-shadow:0 3px 10px rgba(79,70,229,.18)}
-  .pane{display:none}.pane.on{display:block}
-  .top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}
-  .t3{background:#fff;border:1px solid #eef0f6;border-radius:16px;padding:16px 18px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
-  .rk{background:linear-gradient(120deg,#6366f1,#ec4899);color:#fff;font-weight:700;font-size:12px;padding:3px 11px;border-radius:999px}
-  .t3 .sk{float:right;color:#6366f1;font-weight:700}.t3 p{font-size:13.5px;color:#334155;line-height:1.55;margin:10px 0 0}
-  .bar{height:8px;background:#eef0ff;border-radius:999px;min-width:90px}.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6366f1,#ec4899)}
-  .box{max-height:460px;overflow:auto;border:1px solid #eef0f6;border-radius:14px;background:#fff}
-  .box .tbl{margin:0}.box th{position:sticky;top:0}
-  .cari{width:100%;padding:10px 14px;border:1px solid #cbd5e1;border-radius:12px;margin-bottom:10px;box-sizing:border-box}
-  .kal{background:#fff;border:1px solid #eef0f6;border-radius:12px;padding:9px 14px;margin:0 0 7px;font-size:13.5px;line-height:1.5}
-  .kal b{color:#6366f1;margin-right:8px}
-  .leg{font-size:12.5px;color:#64748b;margin-bottom:8px}
-  .leg .g{display:inline-block;width:160px;height:9px;border-radius:99px;vertical-align:middle;background:linear-gradient(90deg,#c7d2fe,#818cf8,#6366f1,#a855f7,#ec4899)}
-  .pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end}
-  .pf output{color:#4f46e5;font-weight:700}
+  .kw .hero{background:linear-gradient(120deg,#6366f1,#8b5cf6 50%,#ec4899);border-radius:20px;padding:26px 32px;color:#fff;margin-bottom:18px;box-shadow:0 16px 36px rgba(99,102,241,.25)}
+  .kw .hero h2{margin:0 0 6px;font-size:28px}
+  .kw .hero p{margin:0;opacity:.92;font-size:14px}
+  .kw .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:18px}
+  .kw label{font-size:13px;color:#475569;display:block;margin-bottom:4px}
+  .kw .err{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:12px;border-radius:10px;margin-bottom:14px}
+  .kw .pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end}
+  .kw .pf output{color:#4f46e5;font-weight:700}
+  .kw .pf input[type=range]{width:100%;accent-color:#6366f1}
+  .kw .cek{display:flex;gap:8px;align-items:center}
+  .kw button.go{width:100%;margin-top:8px;padding:10px 22px;border:0;border-radius:10px;background:linear-gradient(120deg,#6366f1,#8b5cf6);color:#fff;font-weight:600;cursor:pointer;font-size:14px}
+  .kw button.go:disabled{background:#94a3b8;cursor:wait}
+  .kw .k4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+  .kw .kt{background:#fff;border:1px solid #eef0f6;border-radius:16px;padding:16px 18px;box-shadow:0 6px 20px rgba(15,23,42,.05);border-top:4px solid #6366f1}
+  .kw .kt.c2{border-top-color:#06b6d4}
+  .kw .kt.c3{border-top-color:#ec4899}
+  .kw .kt.c4{border-top-color:#f59e0b}
+  .kw .kt.c5{border-top-color:#8b5cf6}
+  .kw .kt span{font-size:11.5px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  .kw .kt b{display:block;font-size:28px;margin-top:4px}
+  .kw .tabs{display:flex;gap:6px;background:#eef0ff;padding:6px;border-radius:14px;margin-bottom:16px;flex-wrap:wrap}
+  .kw .tabs button{background:transparent;color:#475569;border:0;padding:9px 18px;border-radius:10px;font-weight:600;cursor:pointer;font-size:14px}
+  .kw .tabs button.on{background:#fff;color:#4f46e5;box-shadow:0 3px 10px rgba(79,70,229,.18)}
+  .kw .pane{display:none}
+  .kw .pane.on{display:block}
+  .kw .top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}
+  .kw .t3{background:#fff;border:1px solid #eef0f6;border-radius:16px;padding:16px 18px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
+  .kw .rk{background:linear-gradient(120deg,#6366f1,#ec4899);color:#fff;font-weight:700;font-size:12px;padding:3px 11px;border-radius:999px}
+  .kw .t3 .sk{float:right;color:#6366f1;font-weight:700}
+  .kw .t3 p{font-size:13.5px;color:#334155;line-height:1.55;margin:10px 0 0}
+  .kw .bar{height:8px;background:#eef0ff;border-radius:999px;min-width:90px}
+  .kw .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#6366f1,#ec4899)}
+  .kw .box{max-height:460px;overflow:auto;border:1px solid #eef0f6;border-radius:14px;background:#fff}
+  .kw .box.pad{padding:12px}
+  .kw .tbl{border-collapse:collapse;width:100%;font-size:13px;margin:0}
+  .kw .tbl th,.kw .tbl td{padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+  .kw .tbl th{background:#f1f5f9;position:sticky;top:0;z-index:1}
+  .kw .cari{width:100%;padding:10px 14px;border:1px solid #cbd5e1;border-radius:12px;margin-bottom:10px;box-sizing:border-box;font-size:14px}
+  .kw .kal{background:#fff;border:1px solid #eef0f6;border-radius:12px;padding:9px 14px;margin:0 0 7px;font-size:13.5px;line-height:1.5}
+  .kw .kal b{color:#6366f1;margin-right:8px}
+  .kw .leg{font-size:12.5px;color:#64748b;margin:0 0 8px}
+  .kw .leg .g{display:inline-block;width:160px;height:9px;border-radius:99px;vertical-align:middle;background:linear-gradient(90deg,#c7d2fe,#818cf8,#6366f1,#a855f7,#ec4899)}
+  .kw iframe{width:100%;height:740px;border:1px solid #e2e8f0;border-radius:14px;background:#fbfcff}
+  #muat{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(15,23,42,.45);z-index:50;align-items:center;justify-content:center}
+  #muat .dlg{background:#fff;border-radius:18px;padding:26px 34px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);max-width:340px}
+  #muat .spin{display:block;width:38px;height:38px;margin:0 auto 14px;border:4px solid #e0e7ff;border-top-color:#6366f1;border-radius:50%;animation:putar 1s linear infinite}
+  #muat p{margin:8px 0 0;font-size:13px;color:#64748b}
+  @keyframes putar{to{transform:rotate(360deg)}}
 </style>
 
-<div class="hero"><h2>Ranking Kalimat</h2>
-  <p>Kalimat paling penting dari kumpulan jurnal, dihitung dengan TF-IDF, cosine similarity, dan PageRank.</p></div>
+<div class="kw">
+  <div class="hero">
+    <h2>Ranking Kalimat</h2>
+    <p>Kalimat paling penting dari kumpulan jurnal, dihitung dengan TF-IDF, cosine similarity, dan PageRank.</p>
+  </div>
 
-<form method="get" class="card"><div class="pf">
-  <div><label>Threshold similarity <output id="o1">{{ a.get('threshold', 0.1) }}</output></label>
-    <input type="range" name="threshold" min="0" max="1" step="0.01" value="{{ a.get('threshold', 0.1) }}" oninput="o1.value=this.value" style="width:100%"></div>
-  <div><label>Top-k tetangga <output id="o2">{{ a.get('top_k', 3) }}</output></label>
-    <input type="range" name="top_k" min="1" max="10" step="1" value="{{ a.get('top_k', 3) }}" oninput="o2.value=this.value" style="width:100%"></div>
-  <div><label>Damping factor <output id="o3">{{ a.get('damping', 0.85) }}</output></label>
-    <input type="range" name="damping" min="0.5" max="0.99" step="0.01" value="{{ a.get('damping', 0.85) }}" oninput="o3.value=this.value" style="width:100%"></div>
-  <div><label>Jumlah label node <output id="o4">{{ a.get('n_label', 25) }}</output></label>
-    <input type="range" name="n_label" min="0" max="100" step="5" value="{{ a.get('n_label', 25) }}" oninput="o4.value=this.value" style="width:100%"></div>
-  <div><label><input type="checkbox" name="sembunyi" value="1" {{ 'checked' if a.get('sembunyi')=='1' }}> Sembunyikan node tanpa tetangga</label>
-    <button id="btn" style="margin-top:8px;width:100%">Terapkan</button></div>
-</div></form>
+  <form method="get" action="/kalimat" class="card" id="frm">
+    <div class="pf">
+      <div>
+        <label>Threshold similarity <output id="o1">{{ a.get('threshold', 0.1) }}</output></label>
+        <input type="range" name="threshold" min="0" max="1" step="0.01" value="{{ a.get('threshold', 0.1) }}" oninput="o1.value=this.value">
+      </div>
+      <div>
+        <label>Top-k tetangga <output id="o2">{{ a.get('top_k', 3) }}</output></label>
+        <input type="range" name="top_k" min="1" max="10" step="1" value="{{ a.get('top_k', 3) }}" oninput="o2.value=this.value">
+      </div>
+      <div>
+        <label>Damping factor <output id="o3">{{ a.get('damping', 0.85) }}</output></label>
+        <input type="range" name="damping" min="0.5" max="0.99" step="0.01" value="{{ a.get('damping', 0.85) }}" oninput="o3.value=this.value">
+      </div>
+      <div>
+        <label>Jumlah label node <output id="o4">{{ a.get('n_label', 25) }}</output></label>
+        <input type="range" name="n_label" min="0" max="100" step="5" value="{{ a.get('n_label', 25) }}" oninput="o4.value=this.value">
+      </div>
+      <div>
+        <label class="cek">
+          <input type="checkbox" name="sembunyi" value="1"{% if a.get('sembunyi') == '1' %} checked{% endif %}>
+          Sembunyikan node tanpa tetangga
+        </label>
+        <button type="submit" class="go" id="btn">Terapkan</button>
+      </div>
+    </div>
+  </form>
 
-{% if error %}<div class="err">{{ error }}</div>{% endif %}
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
 
-{% if hasil %}
-<div class="k4">
-  <div class="kt" style="--c:#6366f1"><span>Dokumen</span><b>{{ hasil.n_dok }}</b></div>
-  <div class="kt" style="--c:#06b6d4"><span>Kalimat</span><b>{{ hasil.n_kalimat }}</b></div>
-  <div class="kt" style="--c:#ec4899"><span>Kosakata</span><b>{{ hasil.n_kosakata }}</b></div>
-  <div class="kt" style="--c:#f59e0b"><span>Sisi</span><b>{{ hasil.n_sisi }}</b></div>
-  <div class="kt" style="--c:#8b5cf6"><span>Iterasi</span><b>{{ hasil.iterasi }}</b></div>
+  {% if hasil %}
+  <div class="k4">
+    <div class="kt"><span>Dokumen</span><b>{{ hasil.n_dok }}</b></div>
+    <div class="kt c2"><span>Kalimat</span><b>{{ hasil.n_kalimat }}</b></div>
+    <div class="kt c3"><span>Kosakata</span><b>{{ hasil.n_kosakata }}</b></div>
+    <div class="kt c4"><span>Sisi</span><b>{{ hasil.n_sisi }}</b></div>
+    <div class="kt c5"><span>Iterasi</span><b>{{ hasil.iterasi }}</b></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="on" data-p="p1">Ranking</button>
+    <button type="button" data-p="p2">Graph</button>
+    <button type="button" data-p="p3">Kalimat</button>
+    <button type="button" data-p="p4">TF-IDF</button>
+    <button type="button" data-p="p5">Cosine similarity</button>
+  </div>
+
+  <div class="pane on" id="p1">
+    <div class="top3">
+      {% for r in hasil.top3 %}
+      <div class="t3">
+        <span class="rk">#{{ r.no }} &middot; {{ r.id }}</span><span class="sk">{{ r.pr }}</span>
+        <p>{{ r.teks }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <input class="cari" id="cr" placeholder="Cari kata di ranking...">
+    <div class="box">
+      <table class="tbl" id="tr">
+        <thead><tr><th>#</th><th>ID</th><th>PageRank</th><th></th><th>Kalimat</th></tr></thead>
+        <tbody>
+          {% for r in hasil.rows %}
+          <tr>
+            <td>{{ r.no }}</td><td>{{ r.id }}</td><td>{{ r.pr }}</td>
+            <td><div class="bar"><i data-w="{{ r.pct }}"></i></div></td>
+            <td>{{ r.teks }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="pane" id="p2">
+    <p class="leg">PageRank rendah <span class="g"></span> tinggi &nbsp;|&nbsp; Panah A &rarr; B: B tetangga terdekat A &nbsp;|&nbsp; Panah dua arah: saling terdekat. Scroll untuk zoom, geser untuk menggerakkan.</p>
+    <iframe id="gf" title="Graf kalimat" data-src="/kalimat/graf?{{ request.query_string.decode() }}"></iframe>
+  </div>
+
+  <div class="pane" id="p3">
+    <div class="box pad">
+      {% for k in hasil.kalimat %}<p class="kal"><b>{{ k.id }}</b>{{ k.teks }}</p>{% endfor %}
+    </div>
+  </div>
+
+  <div class="pane" id="p4">
+    <p class="leg">Pratinjau 25 kalimat x 20 kata. Perhitungan memakai semua data.</p>
+    <div class="box">{{ hasil.tfidf_prev|safe }}</div>
+  </div>
+
+  <div class="pane" id="p5">
+    <p class="leg">Pratinjau 25 x 25. Perhitungan memakai semua data.</p>
+    <div class="box">{{ hasil.sim_prev|safe }}</div>
+  </div>
+  {% endif %}
 </div>
 
-<div class="tabs" id="tabs">
-  <button class="on" data-p="p1">Ranking</button><button data-p="p2">Graph</button>
-  <button data-p="p3">Kalimat</button><button data-p="p4">TF-IDF</button><button data-p="p5">Cosine similarity</button>
+<div id="muat">
+  <div class="dlg">
+    <span class="spin"></span>
+    <b>Sedang menghitung...</b>
+    <p>Pertama kali bisa 1 sampai 2 menit karena membaca semua PDF. Jangan ditutup.</p>
+  </div>
 </div>
-
-<div class="pane on" id="p1">
-  <div class="top3">{% for r in hasil.top3 %}
-    <div class="t3"><span class="rk">#{{ r.no }} &middot; {{ r.id }}</span><span class="sk">{{ r.pr }}</span><p>{{ r.teks }}</p></div>
-  {% endfor %}</div>
-  <input class="cari" id="cr" placeholder="Cari kata di ranking...">
-  <div class="box"><table class="tbl" id="tr"><thead><tr><th>#</th><th>ID</th><th>PageRank</th><th></th><th>Kalimat</th></tr></thead><tbody>
-    {% for r in hasil.rows %}<tr><td>{{ r.no }}</td><td>{{ r.id }}</td><td>{{ r.pr }}</td>
-      <td><div class="bar"><i style="width:{{ r.pct }}%"></i></div></td><td>{{ r.teks }}</td></tr>{% endfor %}
-  </tbody></table></div>
-</div>
-
-<div class="pane" id="p2">
-  <div class="leg">PageRank rendah <span class="g"></span> tinggi &nbsp;|&nbsp; Panah A &rarr; B: B tetangga terdekat A &nbsp;|&nbsp; Panah dua arah: saling terdekat. Scroll untuk zoom, geser untuk menggerakkan.</div>
-  <iframe id="gf" data-src="/kalimat/graf?{{ request.query_string.decode() }}" style="height:740px"></iframe>
-</div>
-
-<div class="pane" id="p3"><div class="box" style="padding:12px">
-  {% for k in hasil.kalimat %}<p class="kal"><b>{{ k.id }}</b>{{ k.teks }}</p>{% endfor %}</div></div>
-
-<div class="pane" id="p4"><p class="leg">Pratinjau 25 kalimat x 20 kata. Perhitungan memakai semua data.</p>
-  <div class="box">{{ hasil.tfidf_prev|safe }}</div></div>
-<div class="pane" id="p5"><p class="leg">Pratinjau 25 x 25. Perhitungan memakai semua data.</p>
-  <div class="box">{{ hasil.sim_prev|safe }}</div></div>
-{% endif %}
 
 <script>
-document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("#tabs button").forEach(x => x.classList.remove("on"));
-  document.querySelectorAll(".pane").forEach(x => x.classList.remove("on"));
-  b.classList.add("on"); document.getElementById(b.dataset.p).classList.add("on");
-  const f = document.getElementById("gf");
-  if (b.dataset.p === "p2" && f && !f.src) f.src = f.dataset.src;   // graf dimuat saat tab dibuka
+// lebar batang PageRank diatur lewat JavaScript (bukan di atribut style)
+document.querySelectorAll(".kw .bar i").forEach(function (el) {
+  el.style.width = el.getAttribute("data-w") + "%";
 });
-const cr = document.getElementById("cr");
-if (cr) cr.oninput = () => { const q = cr.value.toLowerCase();
-  document.querySelectorAll("#tr tbody tr").forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? "" : "none"); };
-document.querySelector("form").addEventListener("submit", () => { document.getElementById("btn").disabled = true; });
+
+var tombol = document.querySelectorAll("#tabs button");
+
+function bukaTab(id) {
+  tombol.forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-p") === id); });
+  document.querySelectorAll(".kw .pane").forEach(function (x) { x.classList.toggle("on", x.id === id); });
+  try { sessionStorage.setItem("tabKalimat", id); } catch (e) {}
+  var f = document.getElementById("gf");
+  if (id === "p2" && f && !f.getAttribute("src")) {
+    f.setAttribute("src", f.getAttribute("data-src"));   // graf dimuat saat tab dibuka
+  }
+}
+
+tombol.forEach(function (b) {
+  b.addEventListener("click", function () { bukaTab(b.getAttribute("data-p")); });
+});
+
+try {
+  var tersimpan = sessionStorage.getItem("tabKalimat");
+  if (tersimpan && document.getElementById(tersimpan)) { bukaTab(tersimpan); }
+} catch (e) {}
+
+var cr = document.getElementById("cr");
+if (cr) {
+  cr.addEventListener("input", function () {
+    var q = cr.value.toLowerCase();
+    document.querySelectorAll("#tr tbody tr").forEach(function (r) {
+      r.style.display = r.textContent.toLowerCase().indexOf(q) >= 0 ? "" : "none";
+    });
+  });
+}
+
+document.getElementById("frm").addEventListener("submit", function () {
+  document.getElementById("btn").disabled = true;
+  document.getElementById("muat").style.display = "flex";
+});
+
+window.addEventListener("pageshow", function () {   // tombol Back di browser
+  document.getElementById("btn").disabled = false;
+  document.getElementById("muat").style.display = "none";
+});
 </script>
 {% endblock %}
