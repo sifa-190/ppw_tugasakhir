@@ -1,4 +1,4 @@
-﻿flask>=3.0
+flask>=3.0
 gunicorn>=21
 requests>=2.31
 beautifulsoup4>=4.12
@@ -10,4 +10,4 @@ matplotlib>=3.8
 pyvis>=0.3.2
 pypdf
 scikit-learn
-findstr /i "streamlit" requirements.txtstreamlit
+streamlit
